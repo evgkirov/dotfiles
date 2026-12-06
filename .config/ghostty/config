@@ -1,7 +1,7 @@
 command = /opt/homebrew/bin/tmux
 font-family = PragmataPro Liga
 font-size = 13
-font-feature = cv04
+font-feature = cv04,cv06,ss01
 
 macos-titlebar-style = hidden
 window-padding-balance = true
