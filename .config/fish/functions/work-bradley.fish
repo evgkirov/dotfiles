@@ -196,6 +196,13 @@ function __work_bradley_start
         return 1
     end
 
+    # Authenticate to ECR before the dev stack pulls its images
+    make -C $root ecr-login
+    or begin
+        echo "work-bradley: ecr-login failed" >&2
+        return 1
+    end
+
     # Bring up the shared dev services on every run. By absolute path: running
     # bin/dev-*.sh from inside a worktree builds a second, duplicate infra stack.
     # --app has to stay, or --remove-orphans sweeps the running app containers
