@@ -51,7 +51,7 @@
       "version": ">=0.0.0"
     },
     "minuet-ai.nvim": {
-      "rev": "e61ace2032473b67706da9e3dae0fe12f3d50758",
+      "rev": "1403cc56f3340336f1436025cf3111506a51997b",
       "src": "https://github.com/milanglacier/minuet-ai.nvim",
       "version": ">=0.0.0"
     },
@@ -65,7 +65,7 @@
       "version": ">=0.0.0"
     },
     "nvim-treesitter": {
-      "rev": "5cd21b87616e532f40c0dea11ec35b42e3301d17",
+      "rev": "194492ac65136f5ad94e1815624cc8c2c59851c1",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
       "version": "'main'"
     },
@@ -75,7 +75,7 @@
       "version": ">=0.0.0"
     },
     "nvim-web-devicons": {
-      "rev": "55ded669f2adc8bbf486a2f1a4c27e25d67f0e5e",
+      "rev": "ff24e6b2dca4468aceb55418aa6938273dadb8eb",
       "src": "https://github.com/nvim-tree/nvim-web-devicons"
     },
     "overseer.nvim": {
@@ -93,7 +93,7 @@
       "version": ">=0.0.0"
     },
     "snacks.nvim": {
-      "rev": "e6fd58c82f2f3fcddd3fe81703d47d6d48fc7b9f",
+      "rev": "e620d0144be6c3fba16026e94a98d4a56d56f1d1",
       "src": "https://github.com/folke/snacks.nvim",
       "version": ">=0.0.0"
     },
