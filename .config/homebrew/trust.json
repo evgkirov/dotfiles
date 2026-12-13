@@ -6,5 +6,8 @@
     "felixkratz/formulae/borders",
     "felixkratz/formulae/sketchybar",
     "felixkratz/formulae/svim"
+  ],
+  "trustedcasks": [
+    "fujacob/cotabby/cotabby"
   ]
 }
