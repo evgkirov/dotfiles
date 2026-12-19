@@ -92,7 +92,15 @@ tabCycle:
   enableWindowCycleKey: true
   windowCycleShowsTiles: true
 
-spaces: {spaceMode: multi, createMissingSpaces: true, osdOnActiveSpaceOnly: false, enableInstantSpaceSwitching: true, instantSpaceSwipe: false}
+spaces:
+  spaceMode: multi
+  createMissingSpaces: true
+  osdOnActiveSpaceOnly: false
+  currentSpaceShowsCycledApps: true
+  currentSpaceShowsQueryMatches: true
+  currentSpaceShowsAssignedApps: true
+  enableInstantSpaceSwitching: true
+  instantSpaceSwipe: false
 
 general:
   whenAlreadyFocusedAction: Adaptive

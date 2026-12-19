@@ -3,17 +3,16 @@ tap "asmvik/formulae"
 tap "daipeihust/tap"
 tap "felixkratz/formulae"
 tap "fujacob/cotabby"
+tap "nikitabobko/tap"
 
 # Formulae: OS / GUI
 brew "asmvik/formulae/skhd", trusted: true
-brew "asmvik/formulae/yabai", trusted: true
 brew "daipeihust/tap/im-select", trusted: true
 brew "felixkratz/formulae/borders", trusted: true
 brew "felixkratz/formulae/sketchybar", trusted: true
-brew "felixkratz/formulae/svim", trusted: true # XXX give it another shot or remove
+brew "nikitabobko/tap/aerospace", trusted: true
 brew "m-cli"
 brew "mas"
-cask "rcmd"
 
 # Formulae: Shell / CLI
 brew "bash"

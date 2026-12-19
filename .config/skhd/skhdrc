@@ -2,21 +2,20 @@
 # MODES
 #
 
-:: default : yabai -m window --opacity 0.0
-:: swap @ : yabai -m window --opacity 0.5
-:: warp @ : yabai -m window --opacity 0.5
-:: inc @ : yabai -m window --opacity 0.5
-:: dec @ : yabai -m window --opacity 0.5
-:: mov @ : yabai -m window --opacity 0.5
-:: ins @ : yabai -m window --opacity 0.5; sleep 2 ; skhd -k "escape"
+:: swap @
+:: warp @
+:: inc @
+:: dec @
+:: mov @
+:: ins @ : sleep 2 ; skhd -k "escape"
 
 #
 # HACKS
 #
 
 cmd - space -> : im-select com.evgkirov.keyboardlayout.custom.en+sr ; sh ~/.config/sketchybar/plugins/keyboard.sh
-lalt - a -> : im-select com.evgkirov.keyboardlayout.custom.en+sr ; sh ~/.config/sketchybar/plugins/keyboard.sh
-lalt - t -> : im-select com.evgkirov.keyboardlayout.custom.en+sr ; sh ~/.config/sketchybar/plugins/keyboard.sh
+# lalt - a -> : im-select com.evgkirov.keyboardlayout.custom.en+sr ; sh ~/.config/sketchybar/plugins/keyboard.sh
+# lalt - t -> : im-select com.evgkirov.keyboardlayout.custom.en+sr ; sh ~/.config/sketchybar/plugins/keyboard.sh
 cmd - w -> : sleep 1 && yabai -m window --focus mouse
 cmd - q -> : sleep 1 && yabai -m window --focus mouse
 ctrl - d -> : sleep 1 && yabai -m window --focus mouse
@@ -38,9 +37,10 @@ hyper - 0x1B : system_profiler SPAudioDataType -json | jq -r '.SPAudioDataType[]
 # LAYOUTS
 #
 
-hyper - z : sh ~/.config/yabai/yabairc set_space_to_stack
-hyper - x : sh ~/.config/yabai/yabairc set_space_to_bsp
-hyper - c : sh ~/.config/yabai/yabairc set_space_to_webdev
+# hyper - z : sh ~/.config/yabai/yabairc set_space_to_stack
+# hyper - x : sh ~/.config/yabai/yabairc set_space_to_bsp
+hyper - z : aerospace layout accordion horizontal vertical
+hyper - x : aerospace layout tiles horizontal vertical
 hyper - v : yabai -m space --layout float
 hyper - f : yabai -m window --toggle zoom-fullscreen
 hyper - r : yabai -m window --toggle split
@@ -51,10 +51,11 @@ hyper - t : yabai -m window --toggle float; yabai -m window --grid 4:4:1:1:2:2
 # SWITCH WINDOWS
 #
 
-default < hyper - h : set term_focused (yabai -m query --windows --window | jq '(.title|endswith("- Nvim")) or (.app == "Ghostty" and (.title|startswith("tmux")))'); if test "$term_focused" = "true"; skhd -k "ctrl - h"; else; yabai -m window --focus west || yabai -m display --focus 2; end
-default < hyper - j : set term_focused (yabai -m query --windows --window | jq '(.title|endswith("- Nvim")) or (.app == "Ghostty" and (.title|startswith("tmux")))'); if test "$term_focused" = "true"; skhd -k "ctrl - j"; else; yabai -m window --focus south; end
-default < hyper - k : set term_focused (yabai -m query --windows --window | jq '(.title|endswith("- Nvim")) or (.app == "Ghostty" and (.title|startswith("tmux")))'); if test "$term_focused" = "true"; skhd -k "ctrl - k"; else; yabai -m window --focus north; end
-default < hyper - l : set term_focused (yabai -m query --windows --window | jq '(.title|endswith("- Nvim")) or (.app == "Ghostty" and (.title|startswith("tmux")))'); if test "$term_focused" = "true"; skhd -k "ctrl - l"; else; yabai -m window --focus east || yabai -m display --focus 1; end
+# terminal focused: hand the key to tmux/nvim. otherwise focus a window, at the workspace edge the neighbouring monitor
+default < hyper - h : if aerospace eval 'test %{window-title} ~= ".- Nvim$" || (test %{app-name} = Ghostty && test %{window-title} ~= "^tmux")'; skhd -k "ctrl - h"; else; aerospace eval 'focus left --boundaries-action fail || focus-monitor left'; end
+default < hyper - j : if aerospace eval 'test %{window-title} ~= ".- Nvim$" || (test %{app-name} = Ghostty && test %{window-title} ~= "^tmux")'; skhd -k "ctrl - j"; else; aerospace focus down; end
+default < hyper - k : if aerospace eval 'test %{window-title} ~= ".- Nvim$" || (test %{app-name} = Ghostty && test %{window-title} ~= "^tmux")'; skhd -k "ctrl - k"; else; aerospace focus up; end
+default < hyper - l : if aerospace eval 'test %{window-title} ~= ".- Nvim$" || (test %{app-name} = Ghostty && test %{window-title} ~= "^tmux")'; skhd -k "ctrl - l"; else; aerospace eval 'focus right --boundaries-action fail || focus-monitor right'; end
 default < hyper - 0x21 : yabai -m window --focus stack.prev || yabai -m window --focus stack.last
 default < hyper - 0x1E : yabai -m window --focus stack.next || yabai -m window --focus stack.first
 
@@ -62,33 +63,88 @@ default < hyper - 0x1E : yabai -m window --focus stack.next || yabai -m window -
 # SWITCH SPACES
 #
 
-# lalt - 1 : yabai -m space --focus 1
-# lalt - 2 : yabai -m space --focus 2
-# lalt - 3 : yabai -m space --focus 3
-# lalt - 4 : yabai -m space --focus 4
-# lalt - 5 : yabai -m space --focus 5
-# lalt - 6 : yabai -m space --focus 6
-# lalt - 7 : yabai -m space --focus 7
-# lalt - 8 : yabai -m space --focus 8
-# lalt - 9 : yabai -m space --focus 9
-# lalt - 0 : yabai -m space --focus 10
-lalt + shift - 1 : yabai -m window --space 1; skhd -k "alt - 1"
-lalt + shift - 2 : yabai -m window --space 2; skhd -k "alt - 2"
-lalt + shift - 3 : yabai -m window --space 3; skhd -k "alt - 3"
-lalt + shift - 4 : yabai -m window --space 4; skhd -k "alt - 4"
-lalt + shift - 5 : yabai -m window --space 5; skhd -k "alt - 5"
-lalt + shift - 6 : yabai -m window --space 6; skhd -k "alt - 6"
-lalt + shift - 7 : yabai -m window --space 7; skhd -k "alt - 7"
-lalt + shift - 8 : yabai -m window --space 8; skhd -k "alt - 8"
-lalt + shift - 9 : yabai -m window --space 9; skhd -k "alt - 9"
-lalt + shift - 0 : yabai -m window --space 10; skhd -k "alt - 0"
+lalt - 1 : aerospace workspace 1
+lalt - 2 : aerospace workspace 2
+lalt - 3 : aerospace workspace 3
+lalt - 4 : aerospace workspace 4
+lalt - 5 : aerospace workspace 5
+lalt - 6 : aerospace workspace 6
+lalt - 7 : aerospace workspace 7
+lalt - 8 : aerospace workspace 8
+lalt - 9 : aerospace workspace 9
+lalt - 0 : aerospace workspace 0
+lalt - a : aerospace workspace a
+lalt - b : aerospace workspace b
+lalt - c : aerospace workspace c
+lalt - d : aerospace workspace d
+lalt - e : aerospace workspace e
+lalt - f : aerospace workspace f
+lalt - g : aerospace workspace g
+lalt - h : aerospace workspace h
+lalt - i : aerospace workspace i
+lalt - j : aerospace workspace j
+lalt - k : aerospace workspace k
+lalt - l : aerospace workspace l
+lalt - m : aerospace workspace m
+lalt - n : aerospace workspace n
+lalt - o : aerospace workspace o
+lalt - p : aerospace workspace p
+lalt - q : aerospace workspace q
+lalt - r : aerospace workspace r
+lalt - s : aerospace workspace s
+lalt - t : aerospace workspace t
+lalt - u : aerospace workspace u
+lalt - v : aerospace workspace v
+lalt - w : aerospace workspace w
+lalt - x : aerospace workspace x
+lalt - y : aerospace workspace y
+lalt - z : aerospace workspace z
+lalt + shift - 1 : aerospace move-node-to-workspace --focus-follows-window 1
+lalt + shift - 2 : aerospace move-node-to-workspace --focus-follows-window 2
+lalt + shift - 3 : aerospace move-node-to-workspace --focus-follows-window 3
+lalt + shift - 4 : aerospace move-node-to-workspace --focus-follows-window 4
+lalt + shift - 5 : aerospace move-node-to-workspace --focus-follows-window 5
+lalt + shift - 6 : aerospace move-node-to-workspace --focus-follows-window 6
+lalt + shift - 7 : aerospace move-node-to-workspace --focus-follows-window 7
+lalt + shift - 8 : aerospace move-node-to-workspace --focus-follows-window 8
+lalt + shift - 9 : aerospace move-node-to-workspace --focus-follows-window 9
+lalt + shift - 0 : aerospace move-node-to-workspace --focus-follows-window 0
+lalt + shift - a : aerospace move-node-to-workspace --focus-follows-window a
+lalt + shift - b : aerospace move-node-to-workspace --focus-follows-window b
+lalt + shift - c : aerospace move-node-to-workspace --focus-follows-window c
+lalt + shift - d : aerospace move-node-to-workspace --focus-follows-window d
+lalt + shift - e : aerospace move-node-to-workspace --focus-follows-window e
+lalt + shift - f : aerospace move-node-to-workspace --focus-follows-window f
+lalt + shift - g : aerospace move-node-to-workspace --focus-follows-window g
+lalt + shift - h : aerospace move-node-to-workspace --focus-follows-window h
+lalt + shift - i : aerospace move-node-to-workspace --focus-follows-window i
+lalt + shift - j : aerospace move-node-to-workspace --focus-follows-window j
+lalt + shift - k : aerospace move-node-to-workspace --focus-follows-window k
+lalt + shift - l : aerospace move-node-to-workspace --focus-follows-window l
+lalt + shift - m : aerospace move-node-to-workspace --focus-follows-window m
+lalt + shift - n : aerospace move-node-to-workspace --focus-follows-window n
+lalt + shift - o : aerospace move-node-to-workspace --focus-follows-window o
+lalt + shift - p : aerospace move-node-to-workspace --focus-follows-window p
+lalt + shift - q : aerospace move-node-to-workspace --focus-follows-window q
+lalt + shift - r : aerospace move-node-to-workspace --focus-follows-window r
+lalt + shift - s : aerospace move-node-to-workspace --focus-follows-window s
+lalt + shift - t : aerospace move-node-to-workspace --focus-follows-window t
+lalt + shift - u : aerospace move-node-to-workspace --focus-follows-window u
+lalt + shift - v : aerospace move-node-to-workspace --focus-follows-window v
+lalt + shift - w : aerospace move-node-to-workspace --focus-follows-window w
+lalt + shift - x : aerospace move-node-to-workspace --focus-follows-window x
+lalt + shift - y : aerospace move-node-to-workspace --focus-follows-window y
+lalt + shift - z : aerospace move-node-to-workspace --focus-follows-window z
 
 #
 # SWITCH DISPLAYS
 #
 
-lalt - q : yabai -m display --focus recent
-lalt + shift - q : yabai -m window --display recent ; yabai -m window --focus recent
+# lalt - q : yabai -m display --focus recent
+# lalt + shift - q : yabai -m window --display recent ; yabai -m window --focus recent
+hyper - tab : aerospace move-workspace-to-monitor --wrap-around next
+lalt - tab : aerospace focus-monitor --wrap-around next
+lalt + shift - tab : aerospace move-node-to-monitor --focus-follows-window --wrap-around next
 
 #
 # SWAP WINDOWS
@@ -96,14 +152,14 @@ lalt + shift - q : yabai -m window --display recent ; yabai -m window --focus re
 
 hyper - s ; swap
 swap < escape ; default
-swap < h : yabai -m window --swap west ; skhd -k "escape"
-swap < j : yabai -m window --swap south ; skhd -k "escape"
-swap < k : yabai -m window --swap north ; skhd -k "escape"
-swap < l : yabai -m window --swap east ; skhd -k "escape"
-swap < hyper - h : yabai -m window --swap west ; skhd -k "escape"
-swap < hyper - j : yabai -m window --swap south ; skhd -k "escape"
-swap < hyper - k : yabai -m window --swap north ; skhd -k "escape"
-swap < hyper - l : yabai -m window --swap east ; skhd -k "escape"
+swap < h : aerospace swap left ; skhd -k "escape"
+swap < j : aerospace swap down ; skhd -k "escape"
+swap < k : aerospace swap up ; skhd -k "escape"
+swap < l : aerospace swap right ; skhd -k "escape"
+swap < hyper - h : aerospace swap left ; skhd -k "escape"
+swap < hyper - j : aerospace swap down ; skhd -k "escape"
+swap < hyper - k : aerospace swap up ; skhd -k "escape"
+swap < hyper - l : aerospace swap right ; skhd -k "escape"
 
 #
 # WARP WINDOWS

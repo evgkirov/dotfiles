@@ -8,6 +8,7 @@
     "felixkratz/formulae/svim"
   ],
   "trustedcasks": [
-    "fujacob/cotabby/cotabby"
+    "fujacob/cotabby/cotabby",
+    "nikitabobko/tap/aerospace"
   ]
 }
