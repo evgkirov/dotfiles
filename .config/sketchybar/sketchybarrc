@@ -1,23 +1,12 @@
 #!/usr/bin/env bash
 
-# This is a demo config to show some of the most important commands more easily.
-# This is meant to be changed and configured, as it is intentionally kept sparse.
-# For a more advanced configuration example see my dotfiles:
-# https://github.com/FelixKratz/dotfiles
-
 ITEMS_DIR="$CONFIG_DIR/items"
 PLUGIN_DIR="$CONFIG_DIR/plugins"
 
 source "$CONFIG_DIR/config.sh"
 source "$CONFIG_DIR/colors.sh"
 
-##### Bar Appearance #####
-# Configuring the general appearance of the bar, these are only some of the
-# options available. For all options see:
-# https://felixkratz.github.io/SketchyBar/config/bar
-# If you are looking for other colors, see the color picker:
-# https://felixkratz.github.io/SketchyBar/config/tricks#color-picker
-
+# Bar
 bar=(
     blur_radius=0
     color=$BAR_BG
@@ -29,15 +18,10 @@ bar=(
 
 sketchybar --bar "${bar[@]}"
 
-##### Changing Defaults #####
-# We now change some default values that are applied to all further items
-# For a full list of all available item properties see:
-# https://felixkratz.github.io/SketchyBar/config/items
-
+# Defaults
 defaults=(
     background.corner_radius=4
     background.height=24
-    shadow=off
     icon.color=$DATA_FG
     icon.font="$ICON_FONT"
     icon.padding_left=10
@@ -50,41 +34,23 @@ defaults=(
     label.y_offset=0
     padding_left=4
     padding_right=4
-    popup.background.border_width=2
-    popup.background.corner_radius=20
     popup.background.border_color=0xff000000
+    popup.background.border_width=2
     popup.background.color=0x66ffffff
-    popup.blur_radius=20
+    popup.background.corner_radius=20
     popup.background.shadow.drawing=on
+    popup.blur_radius=20
+    shadow=off
     updates=when_shown
 )
 
 sketchybar --default "${defaults[@]}"
 
-##### Adding Mission Control Space Indicators #####
-# Now we add some mission control spaces:
-# https://felixkratz.github.io/SketchyBar/config/components#space----associate-mission-control-spaces-with-an-item
-# to indicate active and available mission control spaces
-
-##### Adding Left Items #####
-# We add some regular items to the left side of the bar
-# only the properties deviating from the current defaults need to be set
-
+# Left Items
 source "$ITEMS_DIR/spaces.sh"
 source "$ITEMS_DIR/front_app.sh"
-source "$ITEMS_DIR/stack.sh"
 
-##### Adding Right Items #####
-# In the same way as the left items we can add items to the right side.
-# Additional position (e.g. center) are available, see:
-# https://felixkratz.github.io/SketchyBar/config/items#adding-items-to-sketchybar
-
-# Some items refresh on a fixed cycle, e.g. the clock runs its script once
-# every 10s. Other items respond to events they subscribe to, e.g. the
-# volume.sh script is only executed once an actual change in system audio
-# volume is registered. More info about the event system can be found here:
-# https://felixkratz.github.io/SketchyBar/config/events
-
+# Right Items
 source "$ITEMS_DIR/time.sh"
 source "$ITEMS_DIR/date.sh"
 source "$ITEMS_DIR/volume.sh"
@@ -93,13 +59,11 @@ source "$ITEMS_DIR/keyboard.sh"
 source "$ITEMS_DIR/music.sh"
 source "$ITEMS_DIR/session.sh"
 
-##### Finalizing Setup #####
-# The below command is only needed at the end of the initial configuration to
-# force all scripts to run the first time, it should never be run in an item script.
+# Finalizing Setup
 sketchybar --hotload on
 sketchybar --update
 
-##### Borders! #####
+# Borders
 borders_options=(
     style=square
     width=6.0

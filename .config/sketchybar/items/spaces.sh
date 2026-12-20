@@ -1,37 +1,32 @@
-SPACE_ICONS=("web" "mnge" "comm" "dev" "3d" "6" "7" "8" "9" "10" "11" "12" "13" "14" "15")
+# AeroSpace workspace indicators (left side of the bar). One item per workspace
+# and display; plugins/space.sh adds/removes and styles them live as workspaces
+# and monitors come and go.
+
+source "$PLUGIN_DIR/space_item.sh"
 
 sketchybar \
-    --add event window_focus \
-    --add event windows_on_spaces
+    --add event aerospace_workspace_change
 
-for i in "${!SPACE_ICONS[@]}"; do
-    sid=$(($i + 1))
-    # "lctrl - 0" is bound to space 10
-    key=$(($sid % 10))
-    space=(
-        background.color=$SPACE_BG
-        icon=${SPACE_ICONS[i]}
-        icon.color=$SPACE_FG
-        icon.highlight_color=$SPACE_ACTIVE_FG
-        icon.padding_right=10
-        icon.y_offset=1
-        label.color=$SPACE_FG
-        label.drawing=off
-        label.highlight_color=$SPACE_ACTIVE_FG
-        label.y_offset=0
-        label.padding_left=0
-        script="$PLUGIN_DIR/space.sh"
-        space=$sid
-    )
+# Must exist before front_app is added: it marks where the space items end, so
+# items created later can be moved in front of it.
+ensure_spaces_anchor
 
-    sketchybar \
-        --add space space.$sid left \
-        --set space.$sid ${space[@]} \
-        icon.font="$TEXT_FONT" \
-        label.font="$ICON_FONT" \
-        click_script="/opt/homebrew/bin/yabai -m config mouse_follows_focus off && /opt/homebrew/bin/skhd -k 'alt - $key' && sleep 1 && /opt/homebrew/bin/yabai -m config mouse_follows_focus on" \
-        --subscribe space.$sid window_focus space_windows_change \
-        space_change \
-        windows_on_spaces
-
-done
+# AeroSpace may not be up yet when the bar loads (both are login items), and
+# an empty list must never be read as "no workspaces". Build from what it
+# lists now; otherwise keep asking for a couple of minutes and build as soon
+# as it answers.
+if load_state; then
+    reconcile_space_items
+else
+    (
+        tries=0
+        until load_state; do
+            tries=$((tries + 1))
+            [ "$tries" -lt 60 ] || exit 0
+            sleep 2
+        done
+        # reconcile_space_items also renders, which matters here: these items
+        # miss the rc's final `sketchybar --update`.
+        reconcile_space_items
+    ) &
+fi

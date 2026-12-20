@@ -1,0 +1,114 @@
+# General
+config-version = 2
+start-at-login = true
+auto-reload-config = true
+automatically-unhide-macos-hidden-apps = true
+
+# Layout
+default-root-container-layout = 'tiles'
+default-root-container-orientation = 'auto'
+enable-normalization-flatten-containers = true
+enable-normalization-opposite-orientation-for-nested-containers = true
+
+# Focus
+focus-follows-mouse.enabled = false
+on-focused-monitor-changed = [
+    'move-mouse monitor-lazy-center',
+    'exec-and-forget /bin/bash -c "/opt/homebrew/bin/sketchybar --trigger aerospace_workspace_change PREV_WORKSPACE=$(/opt/homebrew/bin/aerospace list-workspaces --focused)"'
+]
+exec-on-workspace-change = ['/bin/bash', '-c',
+    '/opt/homebrew/bin/sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE PREV_WORKSPACE=$AEROSPACE_PREV_WORKSPACE'
+]
+
+# Keys
+key-mapping.preset = 'qwerty'
+
+# Gaps
+gaps.inner.horizontal = 5
+gaps.inner.vertical = 5
+gaps.outer.left = 0
+gaps.outer.bottom = 0
+gaps.outer.top = [{monitor."built-in" = 4}, 8]
+gaps.outer.right = 0
+accordion-padding = 30
+
+# Monitor assignments
+workspace-to-monitor-force-assignment = {
+    T = 'built-in', # Testing
+}
+
+# Window rules
+on-window-detected = [
+    {
+        if = 'test %{app-bundle-id} = com.autodesk.dls.streamer.scriptapp.Autodesk-Fusion', # Autodesk Fusion
+        run = 'move-node-to-workspace 3', # 3D printing
+    },
+    {
+        if = 'test %{app-bundle-id} = org.blenderfoundation.blender', # Blender
+        run = 'move-node-to-workspace 3', # 3D printing
+    },
+    {
+        if = 'test %{app-bundle-id} = org.freecad.FreeCAD', # FreeCAD_26.3
+        run = 'move-node-to-workspace 3', # 3D printing
+    },
+    {
+        if = 'test %{app-bundle-id} = com.snapmaker.snapmaker-orca', # Snapmaker Orca
+        run = 'move-node-to-workspace 3', # 3D printing
+    },
+    {
+        if = 'test %{app-bundle-id} = com.kagi.kagimacOS.WebApp.580003D7-955E-4305-B2C3-60A9FBAD7816', # Snapmaker U1
+        run = 'move-node-to-workspace 3', # 3D printing
+    },
+    {
+        if = 'test %{app-bundle-id} = com.kagi.kagimacOS', # Orion
+        run = 'move-node-to-workspace B', # Browser
+    },
+    {
+        if = 'test %{app-bundle-id} = com.apple.Safari', # Safari
+        run = 'move-node-to-workspace B', # Browser
+    },
+    {
+        if = 'test %{app-bundle-id} = com.hnc.Discord', # Discord
+        run = 'move-node-to-workspace C', # Communications
+    },
+    {
+        if = 'test %{app-bundle-id} = com.apple.mail', # Mail
+        run = 'move-node-to-workspace C', # Communications
+    },
+    {
+        if = 'test %{app-bundle-id} = com.tinyspeck.slackmacgap', # Slack
+        run = 'move-node-to-workspace C', # Communications
+    },
+    {
+        if = 'test %{app-bundle-id} = ru.keepcoder.Telegram', # Telegram
+        run = 'move-node-to-workspace C', # Communications
+    },
+    {
+        if = 'test %{app-bundle-id} = com.mitchellh.ghostty', # Ghostty
+        run = 'move-node-to-workspace D', # Development
+    },
+    {
+        if = 'test %{app-bundle-id} = com.apple.iCal', # Calendar
+        run = 'move-node-to-workspace M', # Management
+    },
+    {
+        if = 'test %{app-bundle-id} = com.culturedcode.ThingsMac', # Things3
+        run = 'move-node-to-workspace M', # Management
+    },
+    {
+        if = 'test %{app-bundle-id} = com.apple.Notes', # Notes
+        run = 'move-node-to-workspace N', # Notes
+    },
+    {
+        if = 'test %{app-bundle-id} = md.obsidian', # Obsidian
+        run = 'move-node-to-workspace N', # Notes
+    },
+    {
+        if = 'test %{app-bundle-id} = com.google.Chrome', # Google Chrome
+        run = 'move-node-to-workspace T', # Testing
+    },
+    {
+        if = 'test %{app-bundle-id} = com.google.chrome.for.testing', # Google Chrome for Testing
+        run = 'move-node-to-workspace T', # Testing
+    },
+]

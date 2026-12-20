@@ -2,18 +2,17 @@
 tap "asmvik/formulae"
 tap "daipeihust/tap"
 tap "felixkratz/formulae"
-tap "fujacob/cotabby"
+tap "fujacob/cotabby", "https://github.com/FuJacob/homebrew-cotabby"
+tap "nikitabobko/tap"
 
 # Formulae: OS / GUI
 brew "asmvik/formulae/skhd", trusted: true
-brew "asmvik/formulae/yabai", trusted: true
 brew "daipeihust/tap/im-select", trusted: true
 brew "felixkratz/formulae/borders", trusted: true
 brew "felixkratz/formulae/sketchybar", trusted: true
-brew "felixkratz/formulae/svim", trusted: true # XXX give it another shot or remove
 brew "m-cli"
 brew "mas"
-cask "rcmd"
+cask "nikitabobko/tap/aerospace", trusted: true
 
 # Formulae: Shell / CLI
 brew "bash"
@@ -98,7 +97,7 @@ cask "arq"
 cask "autodesk-fusion"
 # cask "aws-vpn-client"  6.0.3 fails to start
 cask "blender"
-cask "cotabby"
+cask "fujacob/cotabby/cotabby", trusted: true
 cask "cyberduck"
 cask "daisydisk"
 cask "dictionaries"
