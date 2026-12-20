@@ -28,7 +28,7 @@ gaps.inner.horizontal = 5
 gaps.inner.vertical = 5
 gaps.outer.left = 0
 gaps.outer.bottom = 0
-gaps.outer.top = [{monitor."built-in" = 4}, 8]
+gaps.outer.top = [{monitor."built-in" = 4}, 38]
 gaps.outer.right = 0
 accordion-padding = 30
 
