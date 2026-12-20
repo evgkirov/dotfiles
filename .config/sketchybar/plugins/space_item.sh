@@ -63,7 +63,9 @@ load_state() {
     raw=$("$AEROSPACE" list-workspaces --all \
         --format '%{workspace}|%{monitor-id}|%{workspace-is-visible}' 2>/dev/null) || return 1
     [ -n "$raw" ] || return 1
-    nonempty=$("$AEROSPACE" list-windows --all --format '%{workspace}' 2>/dev/null | sort -u)
+    # Same rule for the windows: a failed call must not read as "all empty".
+    nonempty=$("$AEROSPACE" list-windows --all --format '%{workspace}' 2>/dev/null) || return 1
+    nonempty=$(sort -u <<<"$nonempty")
     # Drop empty, invisible workspaces. AeroSpace normally destroys them, but a
     # 0.22.x regression leaves them in list-workspaces; they should not show.
     while IFS='|' read -r ws m vis; do
