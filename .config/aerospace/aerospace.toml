@@ -39,7 +39,13 @@ default-root-container-orientation = 'auto'
 # See https://nikitabobko.github.io/AeroSpace/guide#on-focus-changed-callbacks
 # See https://nikitabobko.github.io/AeroSpace/commands#move-mouse
 # Fallback value (if you omit the key): on-focused-monitor-changed = []
-on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+# Moving a workspace to another monitor (focus follows it) changes what both
+# screens show without firing exec-on-workspace-change, so sketchybar is told
+# here as well. Each element of this list is an AeroSpace command.
+on-focused-monitor-changed = [
+    'move-mouse monitor-lazy-center',
+    'exec-and-forget /bin/bash -c "/opt/homebrew/bin/sketchybar --trigger aerospace_workspace_change PREV_WORKSPACE=$(/opt/homebrew/bin/aerospace list-workspaces --focused)"'
+]
 
 # Notify sketchybar when the focused workspace changes so the bar's space
 # indicators update live. The previous workspace is passed along too: the item

@@ -1,5 +1,6 @@
-# AeroSpace workspace indicators (left side of the bar). One item per current
-# workspace; plugins/space.sh adds/removes them live as workspaces come and go.
+# AeroSpace workspace indicators (left side of the bar). One item per workspace
+# and display; plugins/space.sh adds/removes and styles them live as workspaces
+# and monitors come and go.
 
 source "$PLUGIN_DIR/space_item.sh"
 
@@ -16,22 +17,18 @@ ensure_spaces_anchor
 # an empty list must never be read as "no workspaces". Build from what it
 # lists now; otherwise keep asking for a couple of minutes and build as soon
 # as it answers.
-workspaces=$("$AEROSPACE" list-workspaces --all 2>/dev/null || true)
-if [ -n "$workspaces" ]; then
-    for ws in $workspaces; do
-        create_space_item "$ws"
-    done
+if load_state; then
+    reconcile_space_items
 else
     (
         tries=0
-        until workspaces=$("$AEROSPACE" list-workspaces --all 2>/dev/null) && [ -n "$workspaces" ]; do
+        until load_state; do
             tries=$((tries + 1))
             [ "$tries" -lt 60 ] || exit 0
             sleep 2
         done
-        # These items miss the rc's final `sketchybar --update`, so render them.
-        for ws in $workspaces; do
-            create_space_item "$ws" && render_space "$ws" "$("$AEROSPACE" list-workspaces --focused)"
-        done
+        # reconcile_space_items also renders, which matters here: these items
+        # miss the rc's final `sketchybar --update`.
+        reconcile_space_items
     ) &
 fi
