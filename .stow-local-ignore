@@ -6,6 +6,7 @@
 \.pre-commit-config\.yaml
 \.stow-local-ignore
 ^/.agents
+^/.tmp
 ^/skills-lock.json
 ^/macos
 ^/Makefile
