@@ -31,9 +31,14 @@ gaps.inner.horizontal = 5
 gaps.inner.vertical = 5
 gaps.outer.left = 0
 gaps.outer.bottom = 0
-gaps.outer.top = [{monitor."Built-in" = 4}, 8]
+gaps.outer.top = [{monitor."built-in" = 4}, 8]
 gaps.outer.right = 0
 accordion-padding = 30
+
+# Monitor assignments
+workspace-to-monitor-force-assignment = {
+    T = 'built-in', # Testing
+}
 
 # Window rules
 on-window-detected = [
