@@ -4,6 +4,7 @@
 
 :: swap @
 :: warp @
+:: join @
 
 #
 # SYSTEM
@@ -135,10 +136,6 @@ swap < h : aerospace swap left ; skhd -k "escape"
 swap < j : aerospace swap down ; skhd -k "escape"
 swap < k : aerospace swap up ; skhd -k "escape"
 swap < l : aerospace swap right ; skhd -k "escape"
-swap < hyper - h : aerospace swap left ; skhd -k "escape"
-swap < hyper - j : aerospace swap down ; skhd -k "escape"
-swap < hyper - k : aerospace swap up ; skhd -k "escape"
-swap < hyper - l : aerospace swap right ; skhd -k "escape"
 
 #
 # WARP WINDOWS
@@ -150,10 +147,6 @@ warp < h : aerospace eval 'move left --boundaries-action fail || move-node-to-mo
 warp < j : aerospace move down ; skhd -k "escape"
 warp < k : aerospace move up ; skhd -k "escape"
 warp < l : aerospace eval 'move right --boundaries-action fail || move-node-to-monitor --focus-follows-window right' ; skhd -k "escape"
-warp < hyper - h : aerospace eval 'move left --boundaries-action fail || move-node-to-monitor --focus-follows-window left' ; skhd -k "escape"
-warp < hyper - j : aerospace move down ; skhd -k "escape"
-warp < hyper - k : aerospace move up ; skhd -k "escape"
-warp < hyper - l : aerospace eval 'move right --boundaries-action fail || move-node-to-monitor --focus-follows-window right' ; skhd -k "escape"
 
 #
 # INCREASE / DECREASE WINDOW SIZE
@@ -161,3 +154,13 @@ warp < hyper - l : aerospace eval 'move right --boundaries-action fail || move-n
 
 hyper - e : aerospace resize smart +100
 hyper - d : aerospace resize smart -100
+
+#
+# JOIN WITH (GROUP)
+#
+hyper - g ; join
+join < escape ; default
+join < h : aerospace join-with left ; skhd -k "escape"
+join < j : aerospace join-with down ; skhd -k "escape"
+join < k : aerospace join-with up ; skhd -k "escape"
+join < l : aerospace join-with right ; skhd -k "escape"
