@@ -72,7 +72,6 @@ sketchybar --default "${defaults[@]}"
 
 source "$ITEMS_DIR/spaces.sh"
 source "$ITEMS_DIR/front_app.sh"
-source "$ITEMS_DIR/stack.sh"
 
 ##### Adding Right Items #####
 # In the same way as the left items we can add items to the right side.

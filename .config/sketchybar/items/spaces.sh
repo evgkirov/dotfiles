@@ -5,12 +5,10 @@
 source "$PLUGIN_DIR/space_item.sh"
 
 sketchybar \
-    --add event aerospace_workspace_change \
-    --add event window_focus \
-    --add event windows_on_spaces
+    --add event aerospace_workspace_change
 
-# Must exist before front_app and stack are added: it marks where the space
-# items end, so items created later can be moved in front of it.
+# Must exist before front_app is added: it marks where the space items end, so
+# items created later can be moved in front of it.
 ensure_spaces_anchor
 
 # AeroSpace may not be up yet when the bar loads (both are login items), and

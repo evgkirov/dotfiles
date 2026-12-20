@@ -11,9 +11,9 @@
 # Overridable so the scripts can be exercised against a stand-in binary.
 AEROSPACE="${AEROSPACE:-/opt/homebrew/bin/aerospace}"
 
-# Invisible end marker for the space items. front_app and stack are added to
-# the left group right after this file runs, so an item added later would land
-# behind them; create_space_item moves it in front of the marker instead.
+# Invisible end marker for the space items. front_app is added to the left
+# group right after this file runs, so an item added later would land behind
+# it; create_space_item moves it in front of the marker instead.
 SPACES_END="spaces_end"
 
 ensure_spaces_anchor() {
@@ -158,8 +158,7 @@ reconcile_space_items() {
 # Highlight + app-icon strip for every item of workspace $1, in one message. An
 # item is highlighted iff its workspace is visible on the monitor paired with
 # its display; with no pairing information nothing is highlighted. The strip
-# mirrors the old yabai filters: skip empty titles and "Orion Preview -", and
-# skip utility apps.
+# skips empty titles and "Orion Preview -", and skips utility apps.
 render_space() { # <workspace>
     local ws="$1"
     local icon_strip=""
