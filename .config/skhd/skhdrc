@@ -4,23 +4,6 @@
 
 :: swap @
 :: warp @
-:: inc @
-:: dec @
-:: mov @
-:: ins @ : sleep 2 ; skhd -k "escape"
-
-#
-# HACKS
-#
-
-cmd - space -> : im-select com.evgkirov.keyboardlayout.custom.en+sr ; sh ~/.config/sketchybar/plugins/keyboard.sh
-# lalt - a -> : im-select com.evgkirov.keyboardlayout.custom.en+sr ; sh ~/.config/sketchybar/plugins/keyboard.sh
-# lalt - t -> : im-select com.evgkirov.keyboardlayout.custom.en+sr ; sh ~/.config/sketchybar/plugins/keyboard.sh
-cmd - w -> : sleep 1 && yabai -m window --focus mouse
-cmd - q -> : sleep 1 && yabai -m window --focus mouse
-ctrl - d -> : sleep 1 && yabai -m window --focus mouse
-default < hyper - o : brew services restart sketchybar
-# default < hyper - m : sketchybar --set music drawing=off
 
 #
 # SYSTEM
@@ -31,14 +14,11 @@ default < hyper - o : brew services restart sketchybar
 hyper - 0x18 : system_profiler SPAudioDataType -json | jq -r '.SPAudioDataType[]._items[] | select(._name=="REIYIN Audio") | .coreaudio_default_audio_output_device' | grep -q 'spaudio_yes'; and osascript -e 'tell application "Menu Bar Controller for Sonos" to increaseVolume of (first group whose name contains "Office")'; or m volume up; sleep 0.2; sketchybar --trigger volume_change 
 # -/_
 hyper - 0x1B : system_profiler SPAudioDataType -json | jq -r '.SPAudioDataType[]._items[] | select(._name=="REIYIN Audio") | .coreaudio_default_audio_output_device' | grep -q 'spaudio_yes'; and osascript -e 'tell application "Menu Bar Controller for Sonos" to decreaseVolume of (first group whose name contains "Office")'; or m volume down; sleep 0.2; sketchybar --trigger volume_change
-# cmd + ctrl - q : m sleep
 
 #
 # LAYOUTS
 #
 
-# hyper - z : sh ~/.config/yabai/yabairc set_space_to_stack
-# hyper - x : sh ~/.config/yabai/yabairc set_space_to_bsp
 hyper - z : aerospace layout accordion horizontal vertical
 hyper - x : aerospace layout tiles horizontal vertical
 hyper - v : yabai -m space --layout float
@@ -167,66 +147,18 @@ swap < hyper - l : aerospace swap right ; skhd -k "escape"
 
 hyper - w ; warp
 warp < escape ; default
-warp < h : yabai -m window --warp west || yabai -m window --display 2 ; skhd -k "escape"
-warp < j : yabai -m window --warp south ; skhd -k "escape"
-warp < k : yabai -m window --warp north ; skhd -k "escape"
-warp < l : yabai -m window --warp east || yabai -m window --display 1; skhd -k "escape"
-warp < hyper - h : yabai -m window --warp west || yabai -m window --display 2 ; skhd -k "escape"
-warp < hyper - j : yabai -m window --warp south ; skhd -k "escape"
-warp < hyper - k : yabai -m window --warp north ; skhd -k "escape"
-warp < hyper - l : yabai -m window --warp east || yabai -m window --display 1 ; skhd -k "escape"
+warp < h : aerospace eval 'move left --boundaries-action fail || move-node-to-monitor --focus-follows-window left' ; skhd -k "escape"
+warp < j : aerospace move down ; skhd -k "escape"
+warp < k : aerospace move up ; skhd -k "escape"
+warp < l : aerospace eval 'move right --boundaries-action fail || move-node-to-monitor --focus-follows-window right' ; skhd -k "escape"
+warp < hyper - h : aerospace eval 'move left --boundaries-action fail || move-node-to-monitor --focus-follows-window left' ; skhd -k "escape"
+warp < hyper - j : aerospace move down ; skhd -k "escape"
+warp < hyper - k : aerospace move up ; skhd -k "escape"
+warp < hyper - l : aerospace eval 'move right --boundaries-action fail || move-node-to-monitor --focus-follows-window right' ; skhd -k "escape"
 
 #
 # INCREASE / DECREASE WINDOW SIZE
 #
 
-hyper - e ; inc
-inc < escape ; default
-inc < hyper - e ; default
-inc < left : yabai -m window --resize left:-100:0
-inc < down : yabai -m window --resize bottom:0:100
-inc < up : yabai -m window --resize top:0:-100
-inc < right : yabai -m window --resize right:100:0
-inc < h : yabai -m window --resize left:-100:0
-inc < j : yabai -m window --resize bottom:0:100
-inc < k : yabai -m window --resize top:0:-100
-inc < l : yabai -m window --resize right:100:0
-
-hyper - d ; dec
-dec < escape ; default
-dec < hyper - d ; default
-dec < left : yabai -m window --resize left:100:0
-dec < down : yabai -m window --resize bottom:0:-100
-dec < up : yabai -m window --resize top:0:100
-dec < right : yabai -m window --resize right:-100:0
-dec < h : yabai -m window --resize left:100:0
-dec < j : yabai -m window --resize bottom:0:-100
-dec < k : yabai -m window --resize top:0:100
-dec < l : yabai -m window --resize right:-100:0
-
-#
-# MOVE WINDOWS
-#
-
-hyper - m ; mov
-mov < escape ; default
-mov < hyper - m ; default
-mov < h : yabai -m window --move rel:-200:0
-mov < j : yabai -m window --move rel:0:200
-mov < k : yabai -m window --move rel:0:-200
-mov < l : yabai -m window --move rel:200:0
-
-#
-# STACKS
-#
-
-hyper - u : yabai -m window --stack sibling
-hyper - i ; ins
-ins < escape ; default
-ins < hyper - s : yabai -m window --insert stack ; skhd -k "escape"
-ins < hyper - i : yabai -m window --insert stack ; skhd -k "escape"
-ins < hyper - h : yabai -m window --insert west ; skhd -k "escape"
-ins < hyper - j : yabai -m window --insert south ; skhd -k "escape"
-ins < hyper - k : yabai -m window --insert north ; skhd -k "escape"
-ins < hyper - l : yabai -m window --insert east ; skhd -k "escape"
-
+hyper - e : aerospace resize smart +100
+hyper - d : aerospace resize smart -100
