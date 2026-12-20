@@ -19,9 +19,10 @@ hyper - 0x1B : system_profiler SPAudioDataType -json | jq -r '.SPAudioDataType[]
 # LAYOUTS
 #
 
-hyper - z : aerospace layout accordion horizontal vertical
+hyper - c : aerospace layout accordion horizontal vertical
 hyper - x : aerospace layout tiles horizontal vertical
-hyper - f : aerospace fullscreen
+hyper - z : aerospace fullscreen
+hyper - f : osascript -e 'tell application "Finder" to make new Finder window' -e 'tell application "Finder" to activate'
 hyper - r : aerospace split opposite
 hyper - b : aerospace balance-sizes
 hyper - t : aerospace layout floating tiling
