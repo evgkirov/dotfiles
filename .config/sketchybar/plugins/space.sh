@@ -1,41 +1,33 @@
 #!/bin/bash
 
-source "$CONFIG_DIR/colors.sh"
-BACKGROUND_COLOR=$SPACE_BG
+# Per-workspace script for the AeroSpace space items. Runs on every
+# aerospace_workspace_change event, and once at startup via --update (where
+# $FOCUSED_WORKSPACE is unset). $1 is the workspace this item represents.
 
-if [ "$SELECTED" = "true" ]; then
-    BACKGROUND_COLOR=$SPACE_ACTIVE_BG
+source "$CONFIG_DIR/colors.sh"
+source "$CONFIG_DIR/config.sh"
+source "$CONFIG_DIR/plugins/space_item.sh"
+
+WS="$1"
+
+# The workspace-change trigger exports FOCUSED_WORKSPACE; --update does not.
+FOCUSED="$FOCUSED_WORKSPACE"
+[ -n "$FOCUSED" ] || FOCUSED=$("$AEROSPACE" list-workspaces --focused)
+
+# If my workspace no longer exists, drop my item.
+if ! "$AEROSPACE" list-workspaces --all | grep -qx "$WS"; then
+    sketchybar --remove "$NAME"
+    exit 0
 fi
 
-space=(
-    background.color=$BACKGROUND_COLOR
-    icon.highlight=$SELECTED
-    label.highlight=$SELECTED
-)
+# Make sure every current workspace has an item. Render any just added so a
+# brand-new workspace is highlighted without waiting for the next event.
+for ws in $("$AEROSPACE" list-workspaces --all); do
+    if ! sketchybar --query "space.$ws" >/dev/null 2>&1; then
+        create_space_item "$ws"
+        render_space "$ws" "$FOCUSED"
+    fi
+done
 
-sketchybar --set $NAME ${space[@]}
-
-CURRENT_SPACES="$(yabai -m query --displays | jq -r '.[].spaces | @sh')"
-# args=(--set '/space\..*/')
-args=()
-while read -r line; do
-    for space in $line; do
-        icon_strip=""
-        label_drawing="on"
-        raw_apps=$(yabai -m query --windows --space $space | jq -r '.[] | select(.title != "" and (.title | startswith("Orion Preview -") | not)) | .app' | sort)
-        if [ "${raw_apps}" != "" ]; then
-            while read -r app; do
-                if [ "$app" = "Emoji & Symbols" ] || [ "$app" = "Menu Bar Controller for Sonos" ] || [ "$app" = "Granola" ] || [ "$app" = "rcmd" ]; then
-                    continue
-                fi
-                icon_strip+="$($CONFIG_DIR/app_icons.sh "$app") "
-            done <<<"${raw_apps}"
-        fi
-        if [ "$icon_strip" = "" ]; then
-            label_drawing="off"
-        fi
-        args+=(--set space.$space label="$icon_strip" label.drawing=$label_drawing)
-    done
-done <<<"$CURRENT_SPACES"
-
-sketchybar -m "${args[@]}"
+# Render my own workspace (highlight + app-icon strip).
+render_space "$WS" "$FOCUSED"
