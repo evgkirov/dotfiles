@@ -24,6 +24,12 @@ vim.lsp.config("typos_lsp", {
     init_options = {
         diagnosticSeverity = "Warning",
     },
+    root_dir = function(bufnr, on_dir)
+        if vim.bo[bufnr].filetype == "beancount" then
+            return -- never activate for beancount buffers
+        end
+        on_dir(vim.fs.root(bufnr, { "typos.toml", "_typos.toml", ".typos.toml", "pyproject.toml", "Cargo.toml" }))
+    end,
 })
 vim.lsp.enable("typos_lsp")
 
