@@ -19,7 +19,6 @@ hyper - c : aerospace layout accordion horizontal vertical
 hyper - x : aerospace layout tiles horizontal vertical
 hyper - z : aerospace fullscreen
 hyper - f : osascript -e 'tell application "Finder" to make new Finder window' -e 'tell application "Finder" to activate'
-hyper - r : aerospace split opposite
 hyper - b : aerospace balance-sizes
 hyper - t : aerospace layout floating tiling
 
