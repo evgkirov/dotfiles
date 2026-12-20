@@ -58,8 +58,21 @@ display_monitor_pairs() {
 # answer (not up yet, restarting): callers must then leave the bar alone, since
 # an empty table must never be read as "no workspaces".
 load_state() {
-    WS_TABLE=$("$AEROSPACE" list-workspaces --all \
+    local raw ws m vis nonempty
+    WS_TABLE=""
+    raw=$("$AEROSPACE" list-workspaces --all \
         --format '%{workspace}|%{monitor-id}|%{workspace-is-visible}' 2>/dev/null) || return 1
+    [ -n "$raw" ] || return 1
+    nonempty=$("$AEROSPACE" list-windows --all --format '%{workspace}' 2>/dev/null | sort -u)
+    # Drop empty, invisible workspaces. AeroSpace normally destroys them, but a
+    # 0.22.x regression leaves them in list-workspaces; they should not show.
+    while IFS='|' read -r ws m vis; do
+        [ -n "$ws" ] || continue
+        if [ "$vis" = true ] || grep -qxF -- "$ws" <<<"$nonempty"; then
+            [ -z "$WS_TABLE" ] || WS_TABLE+=$'\n'
+            WS_TABLE+="$ws|$m|$vis"
+        fi
+    done <<<"$raw"
     [ -n "$WS_TABLE" ] || return 1
     PAIRS=$(display_monitor_pairs)
     return 0
@@ -113,11 +126,7 @@ create_space_item() { # <workspace> <display>
         cmd+=(script="$CONFIG_DIR/plugins/space.sh $ws")
     fi
     cmd+=(click_script="$AEROSPACE workspace $ws")
-    if [ "$d" = 1 ]; then
-        cmd+=(--move "$name" before "$SPACES_END")
-    else
-        cmd+=(--move "$name" after "$(space_item_name "$ws" $((d - 1)))")
-    fi
+    cmd+=(--move "$name" before "$SPACES_END")
     out=$("${cmd[@]}" 2>&1)
     case "$out" in
         ""|*"already exists"*) return 0 ;;
@@ -135,10 +144,35 @@ ensure_space_items() { # <workspace>: its item on display 1 and on every paired 
 
 remove_space_items() { # <workspace>: its item on every display
     local ws="$1" name
-    for name in $(sketchybar --query bar | jq -r '.items[]' | grep -E "^space\.$ws\.[0-9]+$"); do
+    for name in $(sketchybar --query bar | jq -r '.items[]' \
+        | grep -E "^space\.$ws(\.[0-9]+)?$"); do
         sketchybar --remove "$name"
     done
-    sketchybar --remove "space.$ws"
+}
+
+# Keep all space items ahead of the anchor (and therefore ahead of front_app),
+# even if one ended up behind it.
+ensure_space_order() {
+    local items anchor_idx idx name
+    items=$(sketchybar --query bar | jq -r '.items[]')
+    anchor_idx=$(grep -nxF -- "$SPACES_END" <<<"$items" | cut -d: -f1)
+    [ -n "$anchor_idx" ] || return 0
+    while IFS=: read -r idx name; do
+        [ -n "$name" ] || continue
+        [ "$idx" -gt "$anchor_idx" ] || continue
+        sketchybar --move "$name" before "$SPACES_END"
+    done < <(grep -n '^space\.' <<<"$items")
+}
+
+# Remove items whose workspace no longer exists (deleted or empty + invisible).
+prune_space_items() {
+    local name ws
+    while read -r name; do
+        [ -n "$name" ] || continue
+        ws=${name#space.}
+        [[ $ws =~ ^(.*)\.[0-9]+$ ]] && ws=${BASH_REMATCH[1]}
+        is_workspace "$ws" || remove_space_items "$ws"
+    done < <(sketchybar --query bar | jq -r '.items[]' | grep '^space\.')
 }
 
 # Give every workspace its items. A workspace whose display-1 item is missing
@@ -146,6 +180,7 @@ remove_space_items() { # <workspace>: its item on every display
 # and renders them; plugins/space.sh makes sure that is one script per event.
 reconcile_space_items() {
     local ws
+    prune_space_items
     while IFS='|' read -r ws _; do
         [ -n "$ws" ] || continue
         if ! sketchybar --query "space.$ws" >/dev/null 2>&1; then
@@ -153,6 +188,7 @@ reconcile_space_items() {
             render_space "$ws"
         fi
     done <<<"$WS_TABLE"
+    ensure_space_order
 }
 
 # Highlight + app-icon strip for every item of workspace $1, in one message. An
