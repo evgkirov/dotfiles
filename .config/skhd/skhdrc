@@ -53,7 +53,8 @@ lalt - 8 : aerospace workspace 8
 lalt - 9 : aerospace workspace 9
 lalt - 0 : aerospace workspace 0
 lalt - a : aerospace workspace A
-lalt - b : aerospace workspace B
+# lalt - b : aerospace workspace B
+lalt - b : osascript -e 'tell application "Orion" to activate' -e 'tell application "Orion" to if (count of (windows whose visible is true)) is 0 then make new document'
 lalt - c : aerospace workspace C
 lalt - d : aerospace workspace D
 lalt - e : aerospace workspace E
