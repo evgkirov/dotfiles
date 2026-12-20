@@ -88,7 +88,7 @@ gaps.inner.horizontal = 5
 gaps.inner.vertical = 5
 gaps.outer.left = 0
 gaps.outer.bottom = 0
-gaps.outer.top = 8
+gaps.outer.top = [{monitor."Built-in" = 4}, 8]
 gaps.outer.right = 0
 
 # 'main' binding mode declaration
