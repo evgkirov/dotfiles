@@ -3,6 +3,7 @@ config-version = 2
 start-at-login = true
 auto-reload-config = true
 automatically-unhide-macos-hidden-apps = true
+persistent-workspaces = ["B", "C", "M"]
 
 # Layout
 default-root-container-layout = 'tiles'
