@@ -6,11 +6,12 @@
 
 # System
 # Involves Menu Bar Controller for Sonos and m-cli
+# TODO: fix
 
 # =/+
-hyper - 0x18 : system_profiler SPAudioDataType -json | jq -r '.SPAudioDataType[]._items[] | select(._name=="REIYIN Audio") | .coreaudio_default_audio_output_device' | grep -q 'spaudio_yes'; and osascript -e 'tell application "Menu Bar Controller for Sonos" to increaseVolume of (first group whose name contains "Office")'; or m volume up; sleep 0.2; sketchybar --trigger volume_change 
+# hyper - 0x18 : system_profiler SPAudioDataType -json | jq -r '.SPAudioDataType[]._items[] | select(._name=="REIYIN Audio") | .coreaudio_default_audio_output_device' | grep -q 'spaudio_yes'; and osascript -e 'tell application "Menu Bar Controller for Sonos" to increaseVolume of (first group whose name contains "Office")'; or m volume up; sleep 0.2; sketchybar --trigger volume_change 
 # -/_
-hyper - 0x1B : system_profiler SPAudioDataType -json | jq -r '.SPAudioDataType[]._items[] | select(._name=="REIYIN Audio") | .coreaudio_default_audio_output_device' | grep -q 'spaudio_yes'; and osascript -e 'tell application "Menu Bar Controller for Sonos" to decreaseVolume of (first group whose name contains "Office")'; or m volume down; sleep 0.2; sketchybar --trigger volume_change
+# hyper - 0x1B : system_profiler SPAudioDataType -json | jq -r '.SPAudioDataType[]._items[] | select(._name=="REIYIN Audio") | .coreaudio_default_audio_output_device' | grep -q 'spaudio_yes'; and osascript -e 'tell application "Menu Bar Controller for Sonos" to decreaseVolume of (first group whose name contains "Office")'; or m volume down; sleep 0.2; sketchybar --trigger volume_change
 
 # Layouts
 
@@ -33,6 +34,8 @@ default < hyper - 0x21 : aerospace focus dfs-prev --wrap-around
 default < hyper - 0x1E : aerospace focus dfs-next --wrap-around
 
 # Switch spaces
+
+lalt - tab : aerospace workspace-back-and-forth
 
 lalt - 1 : aerospace workspace 1
 lalt - 2 : aerospace workspace 2
@@ -71,6 +74,7 @@ lalt - w : aerospace workspace W
 lalt - x : aerospace workspace X
 lalt - y : aerospace workspace Y
 lalt - z : aerospace workspace Z
+
 lalt + shift - 1 : aerospace move-node-to-workspace --focus-follows-window 1
 lalt + shift - 2 : aerospace move-node-to-workspace --focus-follows-window 2
 lalt + shift - 3 : aerospace move-node-to-workspace --focus-follows-window 3
@@ -108,11 +112,11 @@ lalt + shift - x : aerospace move-node-to-workspace --focus-follows-window X
 lalt + shift - y : aerospace move-node-to-workspace --focus-follows-window Y
 lalt + shift - z : aerospace move-node-to-workspace --focus-follows-window Z
 
-# Switch displays
+# Multimonitor shenanigans
 
-hyper - tab : aerospace move-workspace-to-monitor --wrap-around next
-lalt - tab : aerospace focus-monitor --wrap-around next
-lalt + shift - tab : aerospace move-node-to-monitor --focus-follows-window --wrap-around next
+hyper - 0x18 : aerospace move-workspace-to-monitor --wrap-around next
+lalt - 0x18 : aerospace focus-monitor --wrap-around next
+lalt + shift - 0x18 : aerospace move-node-to-monitor --focus-follows-window --wrap-around next
 
 # Swap windows
 
