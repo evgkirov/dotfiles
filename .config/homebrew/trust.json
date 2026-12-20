@@ -9,6 +9,7 @@
   ],
   "trustedcasks": [
     "fujacob/cotabby/cotabby",
-    "nikitabobko/tap/aerospace"
+    "nikitabobko/tap/aerospace",
+    "rdrkr/tap/aerospacebar"
   ]
 }
