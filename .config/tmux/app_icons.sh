@@ -17,7 +17,7 @@ get_app_icon() {
 
     # Directories
     *"/dotfiles"*) echo  ;;  # dotfiles
-    *"/finances"*) echo  ;;  # finances
+    *"/finances"*) echo  ;;  # finances
 
     # Fallback
     *) echo 󰆍 ;;
