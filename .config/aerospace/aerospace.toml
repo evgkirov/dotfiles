@@ -42,9 +42,10 @@ default-root-container-orientation = 'auto'
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 
 # Notify sketchybar when the focused workspace changes so the bar's space
-# indicators update live.
+# indicators update live. The previous workspace is passed along too: the item
+# of the workspace just left is the one that creates items for new workspaces.
 exec-on-workspace-change = ['/bin/bash', '-c',
-    '/opt/homebrew/bin/sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE'
+    '/opt/homebrew/bin/sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE PREV_WORKSPACE=$AEROSPACE_PREV_WORKSPACE'
 ]
 
 # You can effectively turn off macOS "Hide application" (cmd-h) feature by toggling this flag

@@ -2,14 +2,19 @@
 # Sourced by items/spaces.sh (initial build) and plugins/space.sh (per item).
 # Callers must have $CONFIG_DIR set and colors.sh + config.sh sourced.
 
-AEROSPACE="/opt/homebrew/bin/aerospace"
+# Overridable so the scripts can be exercised against a stand-in binary.
+AEROSPACE="${AEROSPACE:-/opt/homebrew/bin/aerospace}"
 
-# Add the item for workspace $1 unless it already exists. sketchybar errors on
-# --add of an existing item, so this is query-then-add (idempotent).
+# Add the item for workspace $1 unless it already exists. Every space item's
+# script reconciles on the same event, so several can get here at once for a
+# new workspace and all but the winner are told the item already exists. That
+# is fine and swallowed. sketchybar reports errors on stdout with exit status
+# 0, hence the text match. Returns non-zero only for unexpected errors.
 create_space_item() {
     local ws="$1"
     sketchybar --query "space.$ws" >/dev/null 2>&1 && return 0
-    sketchybar \
+    local out
+    out=$(sketchybar \
         --add item "space.$ws" left \
         --subscribe "space.$ws" aerospace_workspace_change \
         --set "space.$ws" \
@@ -27,7 +32,31 @@ create_space_item() {
             label.y_offset=0 \
             label.font="$ICON_FONT" \
             script="$CONFIG_DIR/plugins/space.sh $ws" \
-            click_script="$AEROSPACE workspace $ws"
+            click_script="$AEROSPACE workspace $ws" \
+        --move "space.$ws" before "$SPACES_END" 2>&1)
+    case "$out" in
+        ""|*"already exists"*) return 0 ;;
+        *) printf '%s\n' "$out" >&2; return 1 ;;
+    esac
+}
+
+# Invisible end marker for the space items. front_app and stack are added to
+# the left group right after this file runs, so an item added later would land
+# behind them; create_space_item moves it in front of the marker instead.
+SPACES_END="spaces_end"
+
+ensure_spaces_anchor() {
+    sketchybar --query "$SPACES_END" >/dev/null 2>&1 && return 0
+    sketchybar --add item "$SPACES_END" left \
+        --set "$SPACES_END" \
+            drawing=off \
+            background.drawing=off \
+            padding_left=0 \
+            padding_right=0 \
+            icon.padding_left=0 \
+            icon.padding_right=0 \
+            label.padding_left=0 \
+            label.padding_right=0 2>&1
 }
 
 # Set highlight + app-icon strip for workspace $1 when the focused workspace
