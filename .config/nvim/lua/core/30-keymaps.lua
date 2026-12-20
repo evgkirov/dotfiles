@@ -50,7 +50,12 @@ local function has_code_action()
         return false
     end
 
-    local params = vim.lsp.util.make_range_params()
+    local client = vim.lsp.get_clients({ bufnr = 0, method = "textDocument/codeAction" })[1]
+    if not client then
+        return false
+    end
+
+    local params = vim.lsp.util.make_range_params(0, client.offset_encoding)
     local diagnostics = vim.diagnostic.get(0, { lnum = params.range.start.line })
     if diagnostics and #diagnostics > 0 then
         -- If there are diagnostics, we can assume that there are code actions available.
