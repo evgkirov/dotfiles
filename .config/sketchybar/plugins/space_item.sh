@@ -171,10 +171,6 @@ render_space() { # <workspace>
     if [ -n "$raw_apps" ]; then
         local app
         while read -r app; do
-            case "$app" in
-                "Emoji & Symbols"|"Menu Bar Controller for Sonos"|"Granola"|"rcmd")
-                    continue ;;
-            esac
             icon_strip+="$("$CONFIG_DIR/app_icons.sh" "$app") "
         done <<<"$raw_apps"
     fi
