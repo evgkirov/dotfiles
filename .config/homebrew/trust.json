@@ -1,15 +1,12 @@
 {
   "trustedformulae": [
     "asmvik/formulae/skhd",
-    "asmvik/formulae/yabai",
     "daipeihust/tap/im-select",
     "felixkratz/formulae/borders",
-    "felixkratz/formulae/sketchybar",
-    "felixkratz/formulae/svim"
+    "felixkratz/formulae/sketchybar"
   ],
   "trustedcasks": [
     "fujacob/cotabby/cotabby",
-    "nikitabobko/tap/aerospace",
-    "rdrkr/tap/aerospacebar"
+    "nikitabobko/tap/aerospace"
   ]
 }
