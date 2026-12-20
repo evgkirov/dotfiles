@@ -1,6 +1,3 @@
-# AeroSpace configuration
-# Docs: https://nikitabobko.github.io/AeroSpace/guide
-
 # General
 config-version = 2
 start-at-login = true

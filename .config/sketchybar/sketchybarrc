@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Docs: https://felixkratz.github.io/SketchyBar/config/bar
 
 ITEMS_DIR="$CONFIG_DIR/items"
 PLUGIN_DIR="$CONFIG_DIR/plugins"
