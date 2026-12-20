@@ -1,24 +1,18 @@
-#
-# MODES
-#
+# Modes
 
 :: swap @
 :: warp @
 :: join @
 
-#
-# SYSTEM
+# System
 # Involves Menu Bar Controller for Sonos and m-cli
-#
 
 # =/+
 hyper - 0x18 : system_profiler SPAudioDataType -json | jq -r '.SPAudioDataType[]._items[] | select(._name=="REIYIN Audio") | .coreaudio_default_audio_output_device' | grep -q 'spaudio_yes'; and osascript -e 'tell application "Menu Bar Controller for Sonos" to increaseVolume of (first group whose name contains "Office")'; or m volume up; sleep 0.2; sketchybar --trigger volume_change 
 # -/_
 hyper - 0x1B : system_profiler SPAudioDataType -json | jq -r '.SPAudioDataType[]._items[] | select(._name=="REIYIN Audio") | .coreaudio_default_audio_output_device' | grep -q 'spaudio_yes'; and osascript -e 'tell application "Menu Bar Controller for Sonos" to decreaseVolume of (first group whose name contains "Office")'; or m volume down; sleep 0.2; sketchybar --trigger volume_change
 
-#
-# LAYOUTS
-#
+# Layouts
 
 hyper - c : aerospace layout accordion horizontal vertical
 hyper - x : aerospace layout tiles horizontal vertical
@@ -28,9 +22,7 @@ hyper - r : aerospace split opposite
 hyper - b : aerospace balance-sizes
 hyper - t : aerospace layout floating tiling
 
-#
-# SWITCH WINDOWS
-#
+# Switch windows
 
 # terminal focused: hand the key to tmux/nvim. otherwise focus a window, at the workspace edge the neighbouring monitor
 default < hyper - h : if aerospace eval 'test %{window-title} ~= ".- Nvim$" || (test %{app-name} = Ghostty && test %{window-title} ~= "^tmux")'; skhd -k "ctrl - h"; else; aerospace eval 'focus left --boundaries-action fail || focus-monitor left'; end
@@ -40,9 +32,7 @@ default < hyper - l : if aerospace eval 'test %{window-title} ~= ".- Nvim$" || (
 default < hyper - 0x21 : aerospace focus dfs-prev --wrap-around
 default < hyper - 0x1E : aerospace focus dfs-next --wrap-around
 
-#
-# SWITCH SPACES
-#
+# Switch spaces
 
 lalt - 1 : aerospace workspace 1
 lalt - 2 : aerospace workspace 2
@@ -118,17 +108,13 @@ lalt + shift - x : aerospace move-node-to-workspace --focus-follows-window X
 lalt + shift - y : aerospace move-node-to-workspace --focus-follows-window Y
 lalt + shift - z : aerospace move-node-to-workspace --focus-follows-window Z
 
-#
-# SWITCH DISPLAYS
-#
+# Switch displays
 
 hyper - tab : aerospace move-workspace-to-monitor --wrap-around next
 lalt - tab : aerospace focus-monitor --wrap-around next
 lalt + shift - tab : aerospace move-node-to-monitor --focus-follows-window --wrap-around next
 
-#
-# SWAP WINDOWS
-#
+# Swap windows
 
 hyper - s ; swap
 swap < escape ; default
@@ -137,9 +123,7 @@ swap < j : aerospace swap down ; skhd -k "escape"
 swap < k : aerospace swap up ; skhd -k "escape"
 swap < l : aerospace swap right ; skhd -k "escape"
 
-#
-# WARP WINDOWS
-#
+# Warp windows
 
 hyper - w ; warp
 warp < escape ; default
@@ -148,16 +132,13 @@ warp < j : aerospace move down ; skhd -k "escape"
 warp < k : aerospace move up ; skhd -k "escape"
 warp < l : aerospace eval 'move right --boundaries-action fail || move-node-to-monitor --focus-follows-window right' ; skhd -k "escape"
 
-#
-# INCREASE / DECREASE WINDOW SIZE
-#
+# Increase / decrease window size
 
 hyper - e : aerospace resize smart +100
 hyper - d : aerospace resize smart -100
 
-#
-# JOIN WITH (GROUP)
-#
+# Join with (group)
+
 hyper - g ; join
 join < escape ; default
 join < h : aerospace join-with left ; skhd -k "escape"
