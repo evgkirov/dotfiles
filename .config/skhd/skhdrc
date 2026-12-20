@@ -73,32 +73,32 @@ lalt - 7 : aerospace workspace 7
 lalt - 8 : aerospace workspace 8
 lalt - 9 : aerospace workspace 9
 lalt - 0 : aerospace workspace 0
-lalt - a : aerospace workspace a
-lalt - b : aerospace workspace b
-lalt - c : aerospace workspace c
-lalt - d : aerospace workspace d
-lalt - e : aerospace workspace e
-lalt - f : aerospace workspace f
-lalt - g : aerospace workspace g
-lalt - h : aerospace workspace h
-lalt - i : aerospace workspace i
-lalt - j : aerospace workspace j
-lalt - k : aerospace workspace k
-lalt - l : aerospace workspace l
-lalt - m : aerospace workspace m
-lalt - n : aerospace workspace n
-lalt - o : aerospace workspace o
-lalt - p : aerospace workspace p
-lalt - q : aerospace workspace q
-lalt - r : aerospace workspace r
-lalt - s : aerospace workspace s
-lalt - t : aerospace workspace t
-lalt - u : aerospace workspace u
-lalt - v : aerospace workspace v
-lalt - w : aerospace workspace w
-lalt - x : aerospace workspace x
-lalt - y : aerospace workspace y
-lalt - z : aerospace workspace z
+lalt - a : aerospace workspace A
+lalt - b : aerospace workspace B
+lalt - c : aerospace workspace C
+lalt - d : aerospace workspace D
+lalt - e : aerospace workspace E
+lalt - f : aerospace workspace F
+lalt - g : aerospace workspace G
+lalt - h : aerospace workspace H
+lalt - i : aerospace workspace I
+lalt - j : aerospace workspace J
+lalt - k : aerospace workspace K
+lalt - l : aerospace workspace L
+lalt - m : aerospace workspace M
+lalt - n : aerospace workspace N
+lalt - o : aerospace workspace O
+lalt - p : aerospace workspace P
+lalt - q : aerospace workspace Q
+lalt - r : aerospace workspace R
+lalt - s : aerospace workspace S
+lalt - t : aerospace workspace T
+lalt - u : aerospace workspace U
+lalt - v : aerospace workspace V
+lalt - w : aerospace workspace W
+lalt - x : aerospace workspace X
+lalt - y : aerospace workspace Y
+lalt - z : aerospace workspace Z
 lalt + shift - 1 : aerospace move-node-to-workspace --focus-follows-window 1
 lalt + shift - 2 : aerospace move-node-to-workspace --focus-follows-window 2
 lalt + shift - 3 : aerospace move-node-to-workspace --focus-follows-window 3
@@ -109,32 +109,32 @@ lalt + shift - 7 : aerospace move-node-to-workspace --focus-follows-window 7
 lalt + shift - 8 : aerospace move-node-to-workspace --focus-follows-window 8
 lalt + shift - 9 : aerospace move-node-to-workspace --focus-follows-window 9
 lalt + shift - 0 : aerospace move-node-to-workspace --focus-follows-window 0
-lalt + shift - a : aerospace move-node-to-workspace --focus-follows-window a
-lalt + shift - b : aerospace move-node-to-workspace --focus-follows-window b
-lalt + shift - c : aerospace move-node-to-workspace --focus-follows-window c
-lalt + shift - d : aerospace move-node-to-workspace --focus-follows-window d
-lalt + shift - e : aerospace move-node-to-workspace --focus-follows-window e
-lalt + shift - f : aerospace move-node-to-workspace --focus-follows-window f
-lalt + shift - g : aerospace move-node-to-workspace --focus-follows-window g
-lalt + shift - h : aerospace move-node-to-workspace --focus-follows-window h
-lalt + shift - i : aerospace move-node-to-workspace --focus-follows-window i
-lalt + shift - j : aerospace move-node-to-workspace --focus-follows-window j
-lalt + shift - k : aerospace move-node-to-workspace --focus-follows-window k
-lalt + shift - l : aerospace move-node-to-workspace --focus-follows-window l
-lalt + shift - m : aerospace move-node-to-workspace --focus-follows-window m
-lalt + shift - n : aerospace move-node-to-workspace --focus-follows-window n
-lalt + shift - o : aerospace move-node-to-workspace --focus-follows-window o
-lalt + shift - p : aerospace move-node-to-workspace --focus-follows-window p
-lalt + shift - q : aerospace move-node-to-workspace --focus-follows-window q
-lalt + shift - r : aerospace move-node-to-workspace --focus-follows-window r
-lalt + shift - s : aerospace move-node-to-workspace --focus-follows-window s
-lalt + shift - t : aerospace move-node-to-workspace --focus-follows-window t
-lalt + shift - u : aerospace move-node-to-workspace --focus-follows-window u
-lalt + shift - v : aerospace move-node-to-workspace --focus-follows-window v
-lalt + shift - w : aerospace move-node-to-workspace --focus-follows-window w
-lalt + shift - x : aerospace move-node-to-workspace --focus-follows-window x
-lalt + shift - y : aerospace move-node-to-workspace --focus-follows-window y
-lalt + shift - z : aerospace move-node-to-workspace --focus-follows-window z
+lalt + shift - a : aerospace move-node-to-workspace --focus-follows-window A
+lalt + shift - b : aerospace move-node-to-workspace --focus-follows-window B
+lalt + shift - c : aerospace move-node-to-workspace --focus-follows-window C
+lalt + shift - d : aerospace move-node-to-workspace --focus-follows-window D
+lalt + shift - e : aerospace move-node-to-workspace --focus-follows-window E
+lalt + shift - f : aerospace move-node-to-workspace --focus-follows-window F
+lalt + shift - g : aerospace move-node-to-workspace --focus-follows-window G
+lalt + shift - h : aerospace move-node-to-workspace --focus-follows-window H
+lalt + shift - i : aerospace move-node-to-workspace --focus-follows-window I
+lalt + shift - j : aerospace move-node-to-workspace --focus-follows-window J
+lalt + shift - k : aerospace move-node-to-workspace --focus-follows-window K
+lalt + shift - l : aerospace move-node-to-workspace --focus-follows-window L
+lalt + shift - m : aerospace move-node-to-workspace --focus-follows-window M
+lalt + shift - n : aerospace move-node-to-workspace --focus-follows-window N
+lalt + shift - o : aerospace move-node-to-workspace --focus-follows-window O
+lalt + shift - p : aerospace move-node-to-workspace --focus-follows-window P
+lalt + shift - q : aerospace move-node-to-workspace --focus-follows-window Q
+lalt + shift - r : aerospace move-node-to-workspace --focus-follows-window R
+lalt + shift - s : aerospace move-node-to-workspace --focus-follows-window S
+lalt + shift - t : aerospace move-node-to-workspace --focus-follows-window T
+lalt + shift - u : aerospace move-node-to-workspace --focus-follows-window U
+lalt + shift - v : aerospace move-node-to-workspace --focus-follows-window V
+lalt + shift - w : aerospace move-node-to-workspace --focus-follows-window W
+lalt + shift - x : aerospace move-node-to-workspace --focus-follows-window X
+lalt + shift - y : aerospace move-node-to-workspace --focus-follows-window Y
+lalt + shift - z : aerospace move-node-to-workspace --focus-follows-window Z
 
 #
 # SWITCH DISPLAYS
