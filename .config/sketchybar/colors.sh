@@ -1,4 +1,4 @@
-export BAR_BG=0xff2e383c
+export BAR_BG=0xff000000
 
 export DATA_SESSION_BG=0xffe67e80
 export DATA_MUSIC_BG=0xffe69875
