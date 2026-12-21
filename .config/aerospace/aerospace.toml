@@ -73,6 +73,10 @@ on-window-detected = [
         run = 'move-node-to-workspace C', # Communications
     },
     {
+        if = 'test %{app-bundle-id} = com.granola.app', # Granola
+        run = 'move-node-to-workspace C', # Communications
+    },
+    {
         if = 'test %{app-bundle-id} = com.apple.mail', # Mail
         run = 'move-node-to-workspace C', # Communications
     },
