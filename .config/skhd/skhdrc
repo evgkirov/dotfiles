@@ -47,8 +47,7 @@ lalt - 8 : aerospace workspace 8
 lalt - 9 : aerospace workspace 9
 lalt - 0 : aerospace workspace 0
 lalt - a : aerospace workspace A
-# lalt - b : aerospace workspace B
-lalt - b : osascript -e 'tell application "Orion" to activate' -e 'tell application "Orion" to if (count of (windows whose visible is true)) is 0 then make new document'
+lalt - b : aerospace workspace B
 lalt - c : aerospace workspace C
 lalt - d : aerospace workspace D
 lalt - e : aerospace workspace E
@@ -110,6 +109,13 @@ lalt + shift - w : aerospace move-node-to-workspace --focus-follows-window W
 lalt + shift - x : aerospace move-node-to-workspace --focus-follows-window X
 lalt + shift - y : aerospace move-node-to-workspace --focus-follows-window Y
 lalt + shift - z : aerospace move-node-to-workspace --focus-follows-window Z
+
+# Launch apps
+
+# app running: open a new window. otherwise: just launch it
+lctrl + lalt - b : if pgrep -xq Orion; osascript -e 'tell application "Orion" to activate' -e 'tell application "Orion" to make new document'; else; open -a Orion; end
+lctrl + lalt - f : osascript -e 'tell application "Finder" to make new Finder window' -e 'tell application "Finder" to activate'
+lctrl + lalt - t : if pgrep -xq ghostty; osascript -e 'tell application "Ghostty" to activate' -e 'tell application "Ghostty" to new window'; else; open -a Ghostty; end
 
 # Multimonitor shenanigans
 
