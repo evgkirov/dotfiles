@@ -93,6 +93,30 @@ on-window-detected = [
         run = 'move-node-to-workspace D', # Development
     },
     {
+        if = 'test %{app-bundle-id} = dev.kdrag0n.MacVirt', # OrbStack
+        run = 'move-node-to-workspace D', # Development
+    },
+    {
+        if = 'test %{app-bundle-id} = com.apple.Terminal', # Terminal
+        run = 'move-node-to-workspace D', # Development
+    },
+    {
+        if = 'test %{app-bundle-id} = com.apple.findmy', # FindMy
+        run = 'move-node-to-workspace H', # Home
+    },
+    {
+        if = 'test %{app-bundle-id} = com.apple.Home', # Home
+        run = 'move-node-to-workspace H', # Home
+    },
+    {
+        if = 'test %{app-bundle-id} = io.robbie.HomeAssistant', # Home Assistant
+        run = 'move-node-to-workspace H', # Home
+    },
+    {
+        if = 'test %{app-bundle-id} = com.nousresearch.hermes-bundled', # Hermes Agent
+        run = 'move-node-to-workspace H', # Home
+    },
+    {
         if = 'test %{app-bundle-id} = com.apple.iCal', # Calendar
         run = 'move-node-to-workspace M', # Management
     },
@@ -115,5 +139,29 @@ on-window-detected = [
     {
         if = 'test %{app-bundle-id} = com.google.chrome.for.testing', # Google Chrome for Testing
         run = 'move-node-to-workspace T', # Testing
+    },
+    {
+        if = 'test %{app-bundle-id} = com.colliderli.iina', # IINA
+        run = 'move-node-to-workspace U', # Music
+    },
+    {
+        if = 'test %{app-bundle-id} = com.app-lane.mbc', # Menu Bar Controller for Sonos
+        run = 'move-node-to-workspace U', # Music
+    },
+    {
+        if = 'test %{app-bundle-id} = com.apple.Music', # Music
+        run = 'move-node-to-workspace U', # Music
+    },
+    {
+        if = 'test %{app-bundle-id} = com.apple.podcasts', # Podcasts
+        run = 'move-node-to-workspace U', # Music
+    },
+    {
+        if = 'test %{app-bundle-id} = com.sonos.macController2', # Sonos
+        run = 'move-node-to-workspace U', # Music
+    },
+    {
+        if = 'test %{app-bundle-id} = com.spotify.client', # Spotify
+        run = 'move-node-to-workspace U', # Music
     },
 ]
