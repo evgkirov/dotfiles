@@ -18,7 +18,6 @@
 hyper - c : aerospace layout accordion horizontal vertical
 hyper - x : aerospace layout tiles horizontal vertical
 hyper - z : aerospace fullscreen
-hyper - f : osascript -e 'tell application "Finder" to make new Finder window' -e 'tell application "Finder" to activate'
 hyper - b : aerospace balance-sizes
 hyper - t : aerospace layout floating tiling
 
@@ -116,6 +115,7 @@ lalt + shift - z : aerospace move-node-to-workspace --focus-follows-window Z
 lctrl + lalt - b : if pgrep -xq Orion; osascript -e 'tell application "Orion" to activate' -e 'tell application "Orion" to make new document'; else; open -a Orion; end
 lctrl + lalt - f : osascript -e 'tell application "Finder" to make new Finder window' -e 'tell application "Finder" to activate'
 lctrl + lalt - t : if pgrep -xq ghostty; osascript -e 'tell application "Ghostty" to activate' -e 'tell application "Ghostty" to new window'; else; open -a Ghostty; end
+hyper - u : op read "op://Private/Slop Machine/login" | zsh
 
 # Multimonitor shenanigans
 
