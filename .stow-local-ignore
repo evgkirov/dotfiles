@@ -3,6 +3,7 @@
 \.editorconfig
 \.git
 \.gitignore
+\.gitmodules
 \.pre-commit-config\.yaml
 \.stow-local-ignore
 ^/.agents
